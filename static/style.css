@@ -1,0 +1,303 @@
+:root{
+    --bg:#0b0f14;
+    --surface:#161b22;
+    --card:#1c2128;
+
+    --text:#f8fafc;
+    --text-secondary:#d1d5db;
+
+    --accent:#38bdf8;
+    --accent-hover:#0ea5e9;
+
+    --success:#22c55e;
+    --danger:#ef4444;
+
+    --border:#374151;
+    --focus:#fbbf24;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    background:var(--bg);
+    color:var(--text);
+}
+
+.layout{
+    display:flex;
+    min-height:100vh;
+}
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:100;
+
+    background:#111827;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:16px 24px;
+
+    border-bottom:1px solid var(--border);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+}
+
+.shortcuts{
+    display:flex;
+    gap:12px;
+}
+
+.shortcuts span{
+    background:#1f2937;
+    padding:8px 12px;
+    border-radius:10px;
+    font-size:14px;
+}
+
+.sidebar{
+    width:250px;
+    background:#111827;
+    border-right:1px solid var(--border);
+    padding:20px;
+}
+
+.sidebar a{
+    display:block;
+    padding:14px;
+    border-radius:12px;
+    margin-bottom:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.sidebar a:hover,
+.sidebar .active{
+    background:rgba(56,189,248,.15);
+    color:var(--accent);
+}
+
+.stats{
+    margin-top:30px;
+    background:var(--card);
+    padding:20px;
+    border-radius:16px;
+}
+
+.content{
+    flex:1;
+    padding:30px;
+}
+
+.content h1{
+    font-size:42px;
+    margin-bottom:8px;
+}
+
+.tagline{
+    color:var(--text-secondary);
+    margin-bottom:25px;
+}
+
+.search-form{
+    display:flex;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.search-form input{
+    flex:1;
+}
+
+.memory-form{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:25px;
+
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:14px;
+
+    border-radius:12px;
+    border:1px solid var(--border);
+
+    background:var(--surface);
+    color:var(--text);
+
+    font-size:16px;
+}
+
+textarea{
+    min-height:140px;
+    resize:vertical;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+
+    padding:14px;
+    border-radius:12px;
+
+    font-weight:600;
+    transition:.3s;
+}
+
+.save-btn{
+    background:linear-gradient(
+        90deg,
+        #00d4ff,
+        #22c55e
+    );
+
+    color:black;
+}
+
+.save-btn:hover{
+    transform:translateY(-2px);
+}
+
+.result-count{
+    margin-bottom:20px;
+    color:var(--text-secondary);
+}
+
+.memory-list{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:20px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    border-color:var(--accent);
+
+    box-shadow:
+    0 0 20px rgba(56,189,248,.15);
+}
+
+.card h2{
+    color:var(--accent);
+    margin-bottom:10px;
+}
+
+.category{
+    display:inline-block;
+
+    background:#2563eb;
+
+    padding:5px 12px;
+
+    border-radius:20px;
+
+    margin-bottom:10px;
+
+    font-size:13px;
+}
+
+.card p{
+    color:var(--text-secondary);
+    margin-bottom:15px;
+}
+
+.actions{
+    margin-top:15px;
+}
+
+.delete-btn{
+    color:var(--danger);
+    text-decoration:none;
+    font-weight:600;
+}
+
+.delete-btn:hover{
+    color:#f87171;
+}
+
+.empty-state{
+    text-align:center;
+    padding:60px 20px;
+    color:var(--text-secondary);
+}
+
+.skip-link{
+    position:absolute;
+    left:-9999px;
+}
+
+.skip-link:focus{
+    left:20px;
+    top:20px;
+
+    background:var(--focus);
+    color:black;
+
+    padding:10px 15px;
+
+    border-radius:10px;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+button:focus{
+    outline:3px solid var(--focus);
+    outline-offset:3px;
+}
+
+@media(max-width:768px){
+
+    .layout{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+    }
+
+    .content{
+        padding:20px;
+    }
+
+    .content h1{
+        font-size:30px;
+    }
+
+    .search-form{
+        flex-direction:column;
+    }
+
+    .shortcuts{
+        display:none;
+    }
+}

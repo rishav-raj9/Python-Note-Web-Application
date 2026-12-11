@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Memory Vault</title>
+
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<a href="#main-content" class="skip-link">
+Skip to Content
+</a>
+
+<header class="navbar">
+
+    <div class="logo">
+        🧠 Memory Vault
+    </div>
+
+    <div class="shortcuts">
+        <span>/ Search</span>
+        <span>N New</span>
+        <span>Esc Clear</span>
+    </div>
+
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <a class="active">🏠 Home</a>
+    <a>📄 All Memories</a>
+    <a>⭐ Pinned</a>
+    <a>🏷 Categories</a>
+    <a>🗑 Trash</a>
+
+    <div class="stats">
+
+        <h3>Quick Stats</h3>
+
+        <p>{{ memories|length }} Memories</p>
+
+    </div>
+
+</aside>
+
+<main id="main-content" class="content">
+
+<h1>🧠 Memory Vault</h1>
+
+<p class="tagline">
+Capture ideas, notes and projects.
+</p>
+
+<form
+method="GET"
+class="search-form">
+
+<input
+id="search"
+type="search"
+name="search"
+placeholder="Search memories..."
+value="{{ search_query }}">
+
+<button type="submit">
+Search
+</button>
+
+</form>
+
+<form
+action="/add"
+method="POST"
+class="memory-form">
+
+<label for="title">
+Memory Title
+</label>
+
+<input
+id="title"
+type="text"
+name="title"
+required>
+
+<label for="category">
+Category
+</label>
+
+<select
+id="category"
+name="category">
+
+<option>Study</option>
+<option>Project</option>
+<option>Personal</option>
+<option>Work</option>
+
+</select>
+
+<label for="content">
+Memory Details
+</label>
+
+<textarea
+id="content"
+name="content"
+required>
+</textarea>
+
+<button class="save-btn">
+Save Memory
+</button>
+
+</form>
+
+<p
+class="result-count"
+role="status">
+
+Found {{ memories|length }} memory(s)
+
+</p>
+
+<div class="memory-list">
+
+{% if memories %}
+
+{% for memory in memories %}
+
+<div class="card">
+
+<h2>{{ memory[1] }}</h2>
+
+<span class="category">
+{{ memory[2] }}
+</span>
+
+<p>
+
+{{ memory[3] }}
+
+</p>
+
+<small>
+
+{{ memory[4] }}
+
+</small>
+
+<div class="actions">
+
+<a
+class="delete-btn"
+href="/delete/{{ memory[0] }}"
+onclick="return confirm('Delete memory?')">
+
+🗑 Delete
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="empty-state">
+
+<h2>No Memories Yet</h2>
+
+<p>
+
+Create your first memory.
+
+</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
